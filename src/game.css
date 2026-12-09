@@ -1,0 +1,538 @@
+/* ============ Глобальные стили игры «Виселица» ============ */
+:root {
+    --bg-1: #1e1b4b;
+    --bg-2: #312e81;
+    --accent: #a78bfa;
+    --accent-2: #34d399;
+    --danger: #f87171;
+    --gold: #fbbf24;
+    --card: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.16);
+    --text: #eef2ff;
+    --muted: #a5b4fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(1200px 800px at 15% -10%, var(--bg-2), transparent),
+        radial-gradient(1000px 700px at 110% 110%, #4c1d95, transparent), var(--bg-1);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    overflow-x: hidden;
+}
+
+#root {
+    position: relative;
+    z-index: 1;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ---------- Плавающие буквы на фоне ---------- */
+.bg-letters {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-letter {
+    position: absolute;
+    bottom: -60px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.07);
+    animation: floatUp linear infinite;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(10deg);
+        opacity: 0;
+    }
+}
+
+/* ---------- Контейнер ---------- */
+.game {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.game-title {
+    margin: 0.25rem 0 0;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-align: center;
+    background: linear-gradient(90deg, var(--accent), #f0abfc, var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- Панель статуса ---------- */
+.hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.95rem;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+}
+
+.chip b {
+    color: var(--gold);
+}
+
+.chip .lbl {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* ---------- Полоска прогресса уровня ---------- */
+.progress {
+    width: 100%;
+    max-width: 560px;
+}
+
+.progress-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+}
+
+/* ---------- Игровое поле ---------- */
+.board {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    justify-items: center;
+    width: 100%;
+}
+
+@media (max-width: 720px) {
+    .board {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}
+
+.right-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ---------- Живые счётчики ---------- */
+.combo-pop {
+    display: inline-block;
+    animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.45);
+        color: var(--accent-2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.lives {
+    display: flex;
+    gap: 0.25rem;
+    font-size: 1.15rem;
+}
+
+.life-lost {
+    filter: grayscale(1);
+    opacity: 0.35;
+    transform: scale(0.85);
+}
+
+.life {
+    transition: all 0.3s ease;
+}
+
+/* ---------- Слово ---------- */
+.word-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    justify-content: center;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    font-weight: 800;
+    font-family: ui-monospace, "Cascadia Mono", monospace;
+    text-transform: uppercase;
+}
+
+.cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.3em;
+    border-bottom: 0.09em solid rgba(255, 255, 255, 0.45);
+    color: transparent;
+    transition: color 0.2s;
+}
+
+.cell.opened {
+    color: var(--text);
+    animation: cellIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cell.revealed-wrong {
+    color: var(--danger);
+}
+
+.cell .hint-letter {
+    color: var(--gold);
+}
+
+@keyframes cellIn {
+    0% {
+        transform: translateY(14px) scale(0.4);
+        opacity: 0;
+    }
+    60% {
+        transform: translateY(-4px) scale(1.15);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ---------- Сообщения / оверлей ---------- */
+.banner {
+    min-height: 2.2rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.banner.win {
+    color: var(--accent-2);
+    animation: pop 0.5s ease;
+}
+
+.banner.lose {
+    color: var(--danger);
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 8, 30, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal {
+    background: linear-gradient(160deg, #2b2660, #1b1740);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2rem 2.4rem;
+    max-width: 420px;
+    width: calc(100% - 2rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: modalIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes modalIn {
+    0% {
+        transform: translateY(40px) scale(0.85);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.modal h2 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+.modal .big-emoji {
+    font-size: 3.4rem;
+    animation: bounce 1.2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.modal p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.modal .word-answer {
+    font-family: ui-monospace, monospace;
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+/* ---------- Кнопки ---------- */
+.btn-primary {
+    border: none;
+    border-radius: 12px;
+    padding: 0.75rem 1.6rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #0f0c29;
+    background: linear-gradient(90deg, var(--accent-2), #6ee7b7);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 6px 18px rgba(52, 211, 153, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(52, 211, 153, 0.45);
+}
+
+.btn-secondary {
+    composes: none;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+    background: var(--card);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-secondary:disabled,
+.btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+}
+
+/* ---------- Выбор уровня ---------- */
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.7rem;
+    width: 100%;
+}
+
+.level-card {
+    position: relative;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 0.8rem 0.7rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    color: var(--text);
+}
+
+.level-card:hover:not(.locked) {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: rgba(167, 139, 250, 0.15);
+}
+
+.level-card.current {
+    border-color: var(--accent-2);
+    background: rgba(52, 211, 153, 0.14);
+    box-shadow: 0 0 0 1px var(--accent-2) inset;
+}
+
+.level-card.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.level-card .lv-num {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+}
+
+.level-card .lv-name {
+    font-weight: 700;
+    margin-top: 0.15rem;
+}
+
+.level-card .lv-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+}
+
+.panel {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1rem;
+}
+
+.panel h3 {
+    margin: 0 0 0.7rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ---------- Статистика ---------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.6rem;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--accent-2);
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+/* ---------- Конфетти ---------- */
+.confetti-piece {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 16px;
+    border-radius: 3px;
+    z-index: 100;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0.8;
+    }
+}
+
+/* ---------- Тряска при ошибке ---------- */
+.shake {
+    animation: shake 0.4s ease;
+}
