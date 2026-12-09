@@ -1,54 +1,73 @@
 .keyboardContainer {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+    gap: 0.45rem;
     width: 100%;
-    max-width: 600px;
+    max-width: 640px;
     margin: 0 auto;
-    padding: 10px;
-    box-sizing: border-box;
+    padding: 4px;
 }
 
 .btn {
     width: 100%;
-    border: 2px solid black;
-    background: none;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text, #eef2ff);
     aspect-ratio: 1 / 1;
-    font-size: 1.8rem;
+    font-size: clamp(1rem, 3.4vw, 1.6rem);
     text-transform: uppercase;
-    padding: 0.2rem;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box;
-    border-radius: 4px;
+    border-radius: 12px;
+    transition: transform 0.12s ease, background 0.15s ease, opacity 0.2s ease,
+        box-shadow 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.btn:hover:not(:disabled) {
+    background: rgba(167, 139, 250, 0.35);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.92);
 }
 
 .btn.active {
-    background-color: hsl(200, 100%, 50%);
-    color: white;
+    background: linear-gradient(140deg, #34d399, #059669);
+    border-color: transparent;
+    color: #052e1c;
 }
 
 .btn.inactive {
-    opacity: 0.3;
+    opacity: 0.22;
+    transform: scale(0.92);
+    border-style: dashed;
 }
 
-.btn:hover:not(:disabled),
-.btn:focus:not(:disabled) {
-    background: hsl(200, 100%, 75%);
+/* «Горячая» подсказка: редкая пульсация клавиш из слова (если включена опция) */
+.btn.hot {
+    animation: hotPulse 2.2s ease-in-out infinite;
+    border-color: rgba(251, 191, 36, 0.8);
+}
+
+@keyframes hotPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+    }
+    50% {
+        box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.55);
+    }
 }
 
 @media (max-width: 600px) {
     .keyboardContainer {
-        grid-template-columns: repeat(6, 1fr);
-        gap: 4px;
-        padding: 5px;
-    }
-
-    .btn {
-        font-size: 1.2rem;
-        border: 1.5px solid black;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 0.3rem;
     }
 }
